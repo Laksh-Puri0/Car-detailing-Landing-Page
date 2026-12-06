@@ -20,12 +20,12 @@ function useCountdown(totalSeconds = 600) {
   }, [timeLeft]);
   const mm = String(Math.floor(timeLeft / 60)).padStart(2, "0");
   const ss = String(timeLeft % 60).padStart(2, "0");
-  return { timeLeft, mm, ss, total: totalSeconds };
+  return { mm, ss };
 }
 
 export default function BannerOffer({ seconds = 600 }) {
   const reduceMotion = useReducedMotion();
-  const { timeLeft, mm, ss, total } = useCountdown(seconds);
+  const { mm, ss } = useCountdown(seconds);
 
   const variants = useMemo(
     () =>
@@ -64,15 +64,15 @@ export default function BannerOffer({ seconds = 600 }) {
 
       <motion.div
         {...variants}
-        className="mx-auto w-full max-w-8xl px-4 py-6 sm:px-6 md:px-8"
+        className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-6 md:px-8"
       >
-        <div className="flex flex-col items-center justify-between gap-5 rounded-2xl border border-white/20 bg-white/10 p-5 text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] backdrop-blur-md sm:flex-row sm:gap-6">
+        <div className="flex flex-col items-center justify-between gap-5 rounded-2xl border border-white/20 bg-white/10 p-5 text-white shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-6 lg:flex-row lg:gap-6">
           {/* Left: Copy */}
-          <div className="text-center sm:text-left">
-            <h3 className="text-xl font-extrabold leading-tight sm:text-2xl md:text-3xl">
+          <div className="text-center lg:text-left">
+            <h2 className="text-xl font-extrabold leading-tight sm:text-2xl md:text-3xl">
               Limited-Time Offer:{" "}
               <span className="underline decoration-white/60">30% OFF</span>
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-white/95 sm:text-base">
               $20 OFF Total order if 2 vehicles
             </p>
@@ -86,11 +86,11 @@ export default function BannerOffer({ seconds = 600 }) {
           </div>
 
           {/* Center: Countdown block */}
-          <div className="w-full sm:w-auto">
+          <div className="w-full lg:w-auto">
             <div
               className="mx-auto flex items-center justify-center gap-4 sm:gap-6"
               role="timer"
-              aria-live="polite"
+              aria-live="off"
               aria-label="Time left on offer"
             >
               {/* Minutes */}
@@ -119,26 +119,22 @@ export default function BannerOffer({ seconds = 600 }) {
           </div>
 
           {/* Right: CTA + Phone + Socials */}
-          <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+          <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4 lg:w-auto">
             {/* CTA Button */}
             <a
               href="#services"
               onClick={scrollToServices}
-              className="inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-red-600 shadow-md transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:w-auto"
-              aria-label="View packages and pricing"
+              className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-red-600 shadow-md transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:w-auto"
             >
               View Packages &amp; Pricing
             </a>
 
             {/* Tap to Call Button */}
-            <a href="#calendly">
-              <motion.button
-                type="button"
-                className="inline-flex w-full items-center justify-center rounded-full bg-red-600 px-12 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-                aria-label="Call to book"
-              >
-                Book Now
-              </motion.button>
+            <a
+              href="#calendly"
+              className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-red-700 px-10 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:w-auto"
+            >
+              Book Now
             </a>
 
             {/* Socials */}
@@ -146,6 +142,15 @@ export default function BannerOffer({ seconds = 600 }) {
               className="flex items-center gap-3"
               aria-label="Follow Royal Touch Auto Detailing"
             >
+              <a
+                href="https://www.instagram.com/royal_touch.auto.detailing/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <FaInstagram size={16} />
+              </a>
               <a
                 href="https://www.facebook.com/profile.php?id=61563899468930"
                 target="_blank"

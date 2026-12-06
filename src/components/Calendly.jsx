@@ -1,56 +1,38 @@
-"use client";
-
-import React from "react";
-
 export default function Calendly() {
   return (
     <section
       id="calendly"
-      className="relative overflow-hidden bg-white py-16 sm:py-20"
+      aria-labelledby="calendly-heading"
+      className="relative scroll-mt-4 overflow-hidden bg-white py-12 sm:py-16 md:py-20"
     >
       {/* Background Accents */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-red-100/60 blur-3xl"
       />
-
       <div
         aria-hidden
         className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-red-100/60 blur-3xl"
       />
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-8">
+      <div className="relative mx-auto max-w-5xl px-3 sm:px-6 md:px-8">
         {/* Heading */}
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <span className="inline-flex rounded-full bg-red-50 px-4 py-2 text-xs font-semibold tracking-wide text-red-600 uppercase">
-            Book A Free Consultation
-          </span>
-{/* 
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Schedule Your Call
+        <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-10">
+          <h2
+            id="calendly-heading"
+            className="inline-flex rounded-full bg-red-50 px-4 py-2 text-xs font-semibold tracking-wide text-red-600 uppercase sm:text-sm"
+          >
+            Book Your Car Detail
           </h2>
-
-          <p className="mt-4 text-slate-600">
-            Choose a time that works for you. We'll discuss your with , answer
-            your questions, and explore how we can help bring your vision to
-            life.
-          </p> */}
         </div>
 
         {/* Calendly Container */}
-        <div className="overflow-hidden rounded-3xl border border-red-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl border border-red-100 bg-white shadow-sm sm:rounded-3xl">
           <iframe
-            src="https://calendly.com/puri-business200/30min"
-            title="Book a Meeting"
+            src="https://calendly.com/puri-business200/30min?hide_gdpr_banner=1"
+            title="Book your car detail"
             loading="lazy"
-            className="
-              w-full
-              border-0
-              h-[700px]
-              sm:h-[750px]
-              md:h-[800px]
-              lg:h-[850px]
-            "
+            className="h-[680px] w-full border-0 sm:h-[750px] md:h-[800px] lg:h-[850px]"
           />
         </div>
       </div>

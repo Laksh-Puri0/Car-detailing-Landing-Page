@@ -94,10 +94,8 @@ export default function FAQ() {
 
       <div className="container mx-auto max-w-4xl px-4 sm:px-6">
         {/* Heading */}
-        <div className="mb-12 text-center">
-    
-
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        <div className="mb-10 text-center sm:mb-12">
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             Frequently Asked Questions
           </h2>
 
@@ -110,31 +108,40 @@ export default function FAQ() {
         <div className="space-y-4">
           {faqs.map((faq, index) => (
             <div
-              key={index}
+              key={faq.question}
               className="overflow-hidden rounded-2xl border border-red-100 bg-white shadow-sm"
             >
               <button
+                type="button"
+                id={`faq-q-${index}`}
+                aria-expanded={active === index}
+                aria-controls={`faq-a-${index}`}
                 onClick={() => toggleFAQ(index)}
-                className="flex w-full items-center justify-between px-5 py-5 text-left"
+                className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-300 sm:px-5 sm:py-5"
               >
                 <span className="font-semibold text-slate-900">
                   {faq.question}
                 </span>
 
                 <ChevronDown
-                  className={`h-5 w-5 text-red-600 transition-transform duration-300 ${
+                  aria-hidden
+                  className={`h-5 w-5 shrink-0 text-red-600 transition-transform duration-300 ${
                     active === index ? "rotate-180" : ""
                   }`}
                 />
               </button>
 
               <div
+                id={`faq-a-${index}`}
+                role="region"
+                aria-labelledby={`faq-q-${index}`}
+                inert={active !== index}
                 className={`grid transition-all duration-300 ease-in-out ${
                   active === index ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
               >
                 <div className="overflow-hidden">
-                  <div className="border-t border-red-50 px-5 py-4 text-slate-600">
+                  <div className="border-t border-red-50 px-4 py-4 text-slate-600 sm:px-5">
                     {faq.answer}
                   </div>
                 </div>
@@ -143,8 +150,6 @@ export default function FAQ() {
           ))}
         </div>
 
-        {/* Bottom CTA */}
-       
       </div>
     </section>
   );

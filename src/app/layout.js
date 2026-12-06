@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/react";
@@ -6,11 +6,14 @@ import { Analytics } from "@vercel/analytics/react";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+};
 
 const SITE_URL = "https://www.royaltouchautodetailing.ca";
 
@@ -48,9 +51,7 @@ export const metadata = {
     siteName: "Royal Touch Auto Detailing",
     images: [
       {
-        url: "/Images/og-royal.jpg", // replace with your best 1200x630 image
-        width: 1200,
-        height: 630,
+        url: "/Images/service3.jpg", // shortcut: not 1200x630, swap in a dedicated OG image when available
         alt: "Royal Touch Auto Detailing — Toronto",
       },
     ],
@@ -63,7 +64,7 @@ export const metadata = {
       "Royal Touch Auto Detailing | Toronto Interior & Exterior Car Detailing",
     description:
       "Premium car detailing in Toronto & GTA. Deep clean, polish and long-lasting protection. Book online today.",
-    images: ["/Images/og-royal.jpg"],
+    images: ["/Images/service3.jpg"],
     creator: "@royal_touch.auto.detailing",
   },
   alternates: {
@@ -72,7 +73,6 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
-    nocache: true,
     googleBot: {
       index: true,
       follow: true,
@@ -86,10 +86,7 @@ export const metadata = {
     shortcut: "/favicon/favicon.ico",
     apple: "/favicon/apple-touch-icon.png",
   },
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
-    { color: "#ffffff" },
-  ],
+  manifest: "/favicon/site.webmanifest",
   category: "Automotive",
 };
 
@@ -99,7 +96,7 @@ export default function RootLayout({ children }) {
     "@type": "AutoWash",
     name: "Royal Touch Auto Detailing",
     url: SITE_URL,
-    image: `${SITE_URL}/Images/og-royal.jpg`,
+    image: `${SITE_URL}/Images/service3.jpg`,
     telephone: "+1-647-932-2928",
     areaServed: ["Toronto", "GTA", "Ontario"],
     address: {
@@ -138,7 +135,7 @@ export default function RootLayout({ children }) {
     url: SITE_URL,
     potentialAction: {
       "@type": "ReserveAction",
-      target: `${SITE_URL}/#booking`,
+      target: `${SITE_URL}/#calendly`,
       result: {
         "@type": "Reservation",
         name: "Detailing Appointment",
@@ -149,23 +146,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-CA">
       <head>
-        {/* Performance: preconnect to third-party origins used across the site */}
-        <link
-          rel="preconnect"
-          href="https://assets.calendly.com"
-          crossOrigin=""
-        />
-        <link rel="preconnect" href="https://calendly.com" crossOrigin="" />
-        <link rel="preconnect" href="https://www.youtube.com" crossOrigin="" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        <link rel="dns-prefetch" href="https://assets.calendly.com" />
-        <link rel="dns-prefetch" href="https://calendly.com" />
-        {/* Canonical (extra safety if middleware alters paths) */}
-        <link rel="canonical" href={SITE_URL} />
+        {/* Calendly iframe is the only third-party origin on the page */}
+        <link rel="preconnect" href="https://calendly.com" />
+        <link rel="preconnect" href="https://assets.calendly.com" />
         {/* JSON-LD: Local Business + WebSite */}
         <script
           type="application/ld+json"
@@ -177,7 +160,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} font-sans antialiased`}
       >
         {children}
         {/* Vercel Insights and Analytics */}

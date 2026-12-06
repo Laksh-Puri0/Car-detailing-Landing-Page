@@ -1,12 +1,6 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
@@ -22,45 +16,6 @@ const Check = ({ className = "h-4 w-4" }) => (
     />
   </svg>
 );
-
-/* ---------- Countdown hook ---------- */
-function useCountdown(totalSeconds) {
-  const [timeLeft, setTimeLeft] = useState(totalSeconds);
-  useEffect(() => {
-    if (timeLeft <= 0) return;
-    const id = setInterval(() => setTimeLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
-    return () => clearInterval(id);
-  }, [timeLeft]);
-
-  const mm = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-  const ss = String(timeLeft % 60).padStart(2, "0");
-  return { timeLeft, label: `${mm}:${ss}`, total: totalSeconds };
-}
-
-/* ---------- Screenshot helper ---------- */
-async function takeScreenshot(node, fileName = "services-offer.png") {
-  try {
-    const html2canvas = (await import("html2canvas")).default;
-    const canvas = await html2canvas(node, {
-      scale: 2,
-      backgroundColor: "#ffffff",
-      useCORS: true,
-      ignoreElements: (el) => el.hasAttribute("data-hide-in-screenshot"),
-    });
-    canvas.toBlob((blob) => {
-      if (!blob) return;
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      URL.revokeObjectURL(url);
-    }, "image/png");
-  } catch (err) {
-    console.error("Screenshot failed:", err);
-    alert("Unable to create screenshot. Please try again.");
-  }
-}
 
 /* ---------- Motion variants ---------- */
 const sectionVariants = {
@@ -81,9 +36,6 @@ const CTA_BOTTOM_CLASS = "cta-bottom mt-auto";
 
 export default function Services() {
   const prefersReducedMotion = useReducedMotion();
-  const captureRef = useRef(null);
-
-  const { timeLeft, label } = useCountdown(600);
 
   const services = useMemo(
     () => [
@@ -102,7 +54,6 @@ export default function Services() {
           "Windows & mirrors crystal-clear",
           "Hand wash & dry",
           "Wheels, tires & tire shine",
-        
         ],
       },
       {
@@ -127,21 +78,6 @@ export default function Services() {
     [],
   );
 
-  const handleScreenshot = useCallback(async () => {
-    if (!captureRef.current) return;
-    await takeScreenshot(
-      captureRef.current,
-      `royal-services-${Date.now()}.png`,
-    );
-  }, []);
-
-  const scrollToCalendly = () => {
-    document.getElementById("calendly").scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
   return (
     <section
       id="services"
@@ -157,21 +93,20 @@ export default function Services() {
         className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-red-100/60 blur-3xl"
       />
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-8">
-        
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 md:px-8">
         {/* Heading */}
-        <div className="mb-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <div className="mb-8 flex flex-col items-center gap-3 sm:mb-10">
           <motion.div
             variants={sectionVariants}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
-            className="text-center sm:text-left"
+            className="text-center"
           >
             <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Our <span className="text-red-600">Royal Services</span>
             </h2>
-            <p className="mt-2 max-w-2xl text-slate-600">
+            <p className="mx-auto mt-2 max-w-2xl text-slate-600">
               Choose a package tailored to your needs—crafted with care,
               precision, and the Royal Touch promise.
             </p>
@@ -179,8 +114,8 @@ export default function Services() {
         </div>
 
         {/* Content Grid */}
-        <div ref={captureRef}>
-          <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div>
+          <div className="grid gap-6 sm:gap-8 md:grid-cols-2">
             {services.map((service, i) => (
               <motion.article
                 key={service.title}
@@ -197,7 +132,7 @@ export default function Services() {
                     src={service.image}
                     alt={service.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, 480px"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                   <div
@@ -237,17 +172,16 @@ export default function Services() {
                     ))}
                   </ul>
 
-                  {/* ---------- CTA: no navigation, just text ---------- */}
+                  {/* CTA: jumps to the booking calendar */}
                   <div className={CTA_BOTTOM_CLASS}>
-                    <motion.button
-                      onClick={scrollToCalendly}
-                      type="button"
+                    <motion.a
+                      href="#calendly"
                       whileHover={prefersReducedMotion ? {} : { scale: 1.03 }}
                       whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
-                      className="inline-flex w-full items-center justify-center rounded-full bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                      className="inline-flex w-full items-center justify-center rounded-full bg-red-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
                     >
                       Book Now
-                    </motion.button>
+                    </motion.a>
                   </div>
                 </div>
               </motion.article>

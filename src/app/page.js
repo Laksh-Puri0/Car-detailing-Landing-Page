@@ -1,56 +1,27 @@
-"use client";
-import React from "react";
-import dynamic from "next/dynamic";
+import Banner from "@/components/Banner";
+import Services from "@/components/Services";
+import Calendly from "@/components/Calendly";
+import FAQ from "@/components/FAQ";
+import Reviews from "@/components/Reviews";
+import Gallery from "@/components/Gallery";
+import Footer from "@/components/Footer";
 
-const Banner = dynamic(() => import("@/components/Banner"), {
-  ssr: false,
-  loading: () => <SectionSkeleton height={400} />,
-});
-const Services = dynamic(() => import("@/components/Services"), {
-  ssr: false,
-  loading: () => <SectionSkeleton height={400} />,
-});
-const Gallery = dynamic(() => import("@/components/Gallery"), {
-  ssr: false,
-  loading: () => <SectionSkeleton height={500} />,
-});
-const Reviews = dynamic(() => import("@/components/Reviews"), {
-  ssr: false,
-  loading: () => <SectionSkeleton height={400} />,
-});
-const Calendly = dynamic(() => import("@/components/Calendly"), {
-  ssr: false,
-  loading: () => <SectionSkeleton height={400} />,
-});
-const FAQ = dynamic(() => import("@/components/FAQ's"), {
-  ssr: false,
-  loading: () => <SectionSkeleton height={400} />,
-});
-
-// Simple placeholder skeleton
-function SectionSkeleton({ height }) {
-  return (
-    <div
-      style={{
-        height,
-        background:
-          "linear-gradient(90deg, #e0e0e0 25%, #f5f5f5 50%, #e0e0e0 75%)",
-        backgroundSize: "200% 100%",
-        animation: "loading 1.5s infinite",
-      }}
-    />
-  );
-}
-
+// Server component: sections are client components but now render on the server (SEO + faster LCP).
 export default function Page() {
   return (
-    <div>
-      <Banner />
-      <Services />
-      <Calendly />
-      <FAQ/>
-      <Reviews />
-      <Gallery />
-    </div>
+    <>
+      <main>
+        <h1 className="sr-only">
+          Royal Touch Auto Detailing — Mobile Car Detailing in Toronto &amp; the GTA
+        </h1>
+        <Banner />
+        <Services />
+        <Calendly />
+        <FAQ />
+        <Reviews />
+        <Gallery />
+      </main>
+      <Footer />
+    </>
   );
 }

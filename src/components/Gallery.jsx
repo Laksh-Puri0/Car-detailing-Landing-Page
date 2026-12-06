@@ -151,16 +151,15 @@ export default function GallerySection() {
                 key={src}
                 onClick={() => open(i)}
                 {...cardMotion}
-                className="group snap-center shrink-0 basis-[86%] overflow-hidden rounded-xl border border-slate-200/70 bg-white shadow-sm outline-none transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-red-500"
+                className="group relative snap-center shrink-0 basis-[86%] overflow-hidden rounded-xl border border-slate-200/70 bg-white shadow-sm outline-none transition hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-red-500"
                 aria-label={`Open image ${i + 1}`}
               >
                 <div className="relative aspect-[16/10] w-full">
                   <Image
                     src={src}
-                    alt={`Auto detailing ${i + 1}`}
+                    alt={`Royal Touch Auto Detailing result ${i + 1}`}
                     fill
-                    sizes="90vw"
-                    priority={i < 1}
+                    sizes="86vw"
                     className="object-cover transition duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -211,10 +210,9 @@ export default function GallerySection() {
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={src}
-                    alt={`Auto detailing ${i + 1}`}
+                    alt={`Royal Touch Auto Detailing result ${i + 1}`}
                     fill
-                    sizes="(max-width: 1024px) 33vw, 25vw"
-                    loading="lazy"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 280px"
                     className="object-cover transition duration-700 ease-out group-hover:scale-105"
                   />
                 </div>
@@ -256,7 +254,7 @@ export default function GallerySection() {
               <button
                 onClick={close}
                 aria-label="Close"
-                className="absolute -top-10 right-0 rounded-full bg-white/95 p-2 text-slate-800 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                className="absolute -top-12 right-0 rounded-full bg-white/95 p-2 text-slate-800 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-red-500"
               >
                 <X className="h-6 w-6" />
               </button>
@@ -266,9 +264,8 @@ export default function GallerySection() {
                   src={images[active]}
                   alt={`Selected auto detailing ${active + 1}`}
                   fill
-                  sizes="90vw"
+                  sizes="(max-width: 1152px) 92vw, 1152px"
                   className="object-contain"
-                  priority
                 />
               </div>
 

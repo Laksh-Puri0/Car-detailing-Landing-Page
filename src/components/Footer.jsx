@@ -15,19 +15,19 @@ import { SiTiktok } from "react-icons/si";
 export default function Footer() {
   // Smooth in-page scrolling
   const scrollTo = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (id === "top") return window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   const year = new Date().getFullYear();
 
   const links = [
-    { label: "Home", id: "hero" },
+    { label: "Home", id: "top" },
     { label: "Services", id: "services" },
-    { label: "About", id: "about" },
+    { label: "Book Now", id: "calendly" },
+    { label: "FAQ", id: "faq" },
+    { label: "Reviews", id: "reviews" },
     { label: "Gallery", id: "gallery" },
-    { label: "Book Now", id: "booking" },
-    { label: "Contact", id: "booking" },
   ];
 
   return (
@@ -52,8 +52,8 @@ export default function Footer() {
                 Royal <span className="text-red-600">Touch</span> Auto Detailing
               </h3>
               <p className="mt-3 max-w-sm text-sm text-slate-600">
-                Premium interior & exterior detailing in Toronto. Showroom-level
-                shine, every time.
+                Premium mobile interior & exterior detailing across Toronto & the
+                GTA. Showroom-level shine, every time.
               </p>
 
               {/* Phone CTA */}
@@ -76,6 +76,7 @@ export default function Footer() {
                 {links.map((l) => (
                   <li key={l.label}>
                     <button
+                      type="button"
                       onClick={() => scrollTo(l.id)}
                       className="rounded text-left text-sm text-slate-600 transition hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                     >
@@ -95,7 +96,7 @@ export default function Footer() {
                 <a
                   href="https://www.instagram.com/royal_touch.auto.detailing/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Instagram"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-red-200 text-red-600 transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                 >
@@ -104,7 +105,7 @@ export default function Footer() {
                 <a
                   href="https://www.facebook.com/profile.php?id=61563899468930"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Facebook"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-red-200 text-red-600 transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                 >
@@ -113,7 +114,7 @@ export default function Footer() {
                 <a
                   href="https://www.tiktok.com/@smma_lakshpuri"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="TikTok"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-red-200 text-red-600 transition hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                 >
@@ -141,14 +142,14 @@ export default function Footer() {
 
             <div className="flex items-center gap-4">
               <button
-                onClick={() => scrollTo("hero")}
+                onClick={() => scrollTo("top")}
                 className="rounded-full border border-red-200 bg-white px-3 py-1 text-slate-700 transition hover:bg-red-50 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                 aria-label="Back to top"
               >
                 Back to top ↑
               </button>
               <button
-                onClick={() => scrollTo("booking")}
+                onClick={() => scrollTo("calendly")}
                 className="rounded-full bg-red-600 px-3.5 py-1.5 font-semibold text-white transition hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
                 aria-label="Book your appointment"
               >
