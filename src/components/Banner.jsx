@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FaInstagram, FaFacebookF } from "react-icons/fa";
 
 /**
  * BannerOffer — refined promo banner with countdown + CTA
@@ -137,30 +136,6 @@ export default function BannerOffer({ seconds = 600 }) {
               Book Now
             </a>
 
-            {/* Socials */}
-            <nav
-              className="flex items-center gap-3"
-              aria-label="Follow Royal Touch Auto Detailing"
-            >
-              <a
-                href="https://www.instagram.com/royal_touch.auto.detailing/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              >
-                <FaInstagram size={16} />
-              </a>
-              <a
-                href="https://www.facebook.com/profile.php?id=61563899468930"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              >
-                <FaFacebookF size={16} />
-              </a>
-            </nav>
           </div>
         </div>
       </motion.div>

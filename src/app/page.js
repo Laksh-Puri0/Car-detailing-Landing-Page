@@ -21,7 +21,6 @@ export default function Page() {
         <Reviews />
         <Gallery />
       </main>
-      <Footer />
     </>
   );
 }
